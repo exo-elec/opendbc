@@ -635,6 +635,7 @@ struct CarParams {
     fcaGiorgio @32;
     rivian @33;
     volkswagenMeb @34;
+    byd @35;  # matches dev/EDP10, exo-elec/opendbc master and commaai/opendbc
   }
 
   enum SteerControlType {
