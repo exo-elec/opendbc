@@ -1,0 +1,53 @@
+# AGENTS.md
+
+Read by every coding agent (Claude Code, Codex, others). `CLAUDE.md` starts
+with `@AGENTS.md`. Keep this file short; move detail to `docs/`.
+
+## Project
+exo-elec/opendbc, branch `claude/ngp10-byd-4b203ff`: opendbc `4b203ff` plus the
+BYD Atto 3 port backported from openpilot `dev/EDP10`. openpilot `dev/NGP10`
+(a Chinese comma 3 clone) pins this branch's commit `b68a9485` as its
+`opendbc_repo`. NGP10 cannot move to opendbc `master`: newer pandas dropped the
+STM32F4 "dos" panda the comma 3 uses. This branch must never be deleted.
+`master` is the general project branch and has its own notes.
+
+## Owner
+Tee tests on real hardware and does not review code. Agents review each
+other. Ask Tee only for hardware results or decisions; record every answer
+in `docs/DECISIONS.md` so nobody asks twice.
+
+## Commands
+- Verify (must pass before every push): `scripts/verify.sh`
+- Build: `scons -j$(nproc)` (with `PYTHONPATH` set to the repo root)
+- Tests: `python3 -m pytest opendbc/safety/tests/test_byd.py opendbc/can/tests`; full: `./test.sh`
+
+## Git rules (hard rules, also enforced by `.claude/hooks/guard-git.sh`)
+1. At start and on every resume: `git fetch --all` (no prune), read the latest
+   note in `docs/handoff/`, then claim your files in it.
+2. Work on a local working branch. Do not create new remote branches.
+3. Before push: fetch again, merge the latest `claude/ngp10-byd-4b203ff` into
+   your branch, run `scripts/verify.sh`, then push into
+   `claude/ngp10-byd-4b203ff`. No rebase of pushed commits.
+4. Never force-push. Never delete anything: no branch or tag deletion,
+   no `reset --hard`, no `clean -f`.
+5. Push small, at least once per work session, so the other agent sees it.
+6. Review-only work never merges or pushes.
+7. After a push that openpilot should use, bump `opendbc_repo` on openpilot
+   `dev/NGP10` and merge forward there.
+
+## Review
+Before pushing, a fresh-context reviewer (subagent `reviewer`, or the
+`peer-review` skill) checks the diff. Approve when it clearly improves code
+health; fix any blocking finding first.
+
+## Handoff (write before stopping)
+File: `docs/handoff/YYYY-MM-DD-<agent>.md`, using the `handoff` skill.
+
+## Language
+Everything in the repo is in English: code, comments, commits, docs.
+
+## Safety
+Changes under `opendbc/safety/` or `opendbc/car/byd/` need the `safety-gate`
+skill: the safety tests must pass and new behaviour needs new tests. BYD
+steering is allowed only while controls are allowed (no ALKA). Never weaken
+actuation limits.
