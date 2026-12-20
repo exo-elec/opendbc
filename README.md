@@ -46,6 +46,7 @@ Using ExoPilot opendbc
 
 | Branch | Description | Use |
 |---|---|---|
+| [`claude/ngp10-byd-4b203ff`](https://github.com/exo-elec/opendbc/tree/claude/ngp10-byd-4b203ff) | BYD Atto 3 backported onto 4b203ff, the opendbc that openpilot `dev/NGP10` pins (b68a9485). Keep this branch: deleting it breaks the NGP10 submodule | Project variant |
 | [`eop10-ngp10-v021`](https://github.com/exo-elec/opendbc/tree/eop10-ngp10-v021) | EOP10/NGP10 integration on the v0.2.1 baseline | Project variant |
 | [`master` **(this branch)**](https://github.com/exo-elec/opendbc/tree/master) | Default project branch | Project variant |
 | [`port/edp10-uradar-interface`](https://github.com/exo-elec/opendbc/tree/port/edp10-uradar-interface) | Project development: port/edp10 uradar interface | Project variant |
