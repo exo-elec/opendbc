@@ -35,6 +35,16 @@ in `docs/DECISIONS.md` so nobody asks twice.
 7. After a push that openpilot should use, bump `opendbc_repo` on openpilot
    `dev/NGP10` and merge forward there.
 
+## How to work (owner, 2026-12-29)
+1. Size: a 1-2 line fix is done directly. Bigger work gets a short plan first, to save credits.
+2. Tee approves the plan before coding only for code that moves the car: safety modes and limits,
+   control and actuation limits, driver monitoring, and commands from NavPilot to openpilot.
+   Everything else keeps going without asking.
+3. The reviewer is read-only and never deletes, skips or weakens a test to make it pass.
+4. Circuit breaker: after 3 failed fix rounds on the same problem, stop, write the handoff
+   (what was tried, what failed, the next idea) and move on.
+5. Context: at about 60% of the context window, write the handoff and continue in a fresh session.
+
 ## Review
 Before pushing, a fresh-context reviewer (subagent `reviewer`, or the
 `peer-review` skill) checks the diff. Approve when it clearly improves code

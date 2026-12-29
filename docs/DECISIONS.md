@@ -2,6 +2,10 @@
 
 Tee's answers, so no agent asks twice. Newest first.
 
+## 2026-12-29
+- Workflow: five rules in `AGENTS.md` ("How to work"): size tiers, plan approval only for code that moves the car,
+  read-only reviewer that never weakens tests, stop after 3 failed fix rounds, handoff at about 60% context.
+
 ## 2026-12-20
 - Git: local working branches; fetch first; commit and push into the existing branch without asking; no new remote
   branches; never rebase, force-push or delete. "All repos merge forward."

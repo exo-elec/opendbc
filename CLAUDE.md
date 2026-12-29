@@ -2,6 +2,8 @@
 
 # CLAUDE.md
 
+The owner's five working rules (2026-12-29) are under "How to work" in `AGENTS.md` (imported above).
+
 Branch notes for `claude/ngp10-byd-4b203ff` (see also `CLAUDE.md` on `master`).
 
 - BYD is `byd @35` in `car.capnp` and `SAFETY_BYD 35U`. comma's openpilot v1.0 opendbc (`66b40028`) also uses byd @35,
