@@ -45,6 +45,15 @@ in `docs/DECISIONS.md` so nobody asks twice.
    (what was tried, what failed, the next idea) and move on.
 5. Context: at about 60% of the context window, write the handoff and continue in a fresh session.
 
+## Skills: use them without being asked
+- Start of session, resume, after compact: `resume-work`
+- Before any non-trivial approach, after 2 failed tries, before "done": ask the `advisor` subagent
+- Task names a metric, or "faster / smaller / more accurate": `improve-loop` (host tests or replay only;
+  never improve a metric by loosening a safety limit or a test; `safety-gate` still applies)
+- Ready to push: `merge-forward` (it calls `peer-review`, and `safety-gate` for safety modes and limits)
+- Before stopping or at ~60% context: `handoff`
+- Repo-specific: `safety-gate` (safety modes, limits, anything that moves the car), `road-test-card`
+
 ## Review
 Before pushing, a fresh-context reviewer (subagent `reviewer`, or the
 `peer-review` skill) checks the diff. Approve when it clearly improves code

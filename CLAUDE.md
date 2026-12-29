@@ -3,6 +3,7 @@
 # CLAUDE.md
 
 The owner's five working rules (2026-12-29) are under "How to work" in `AGENTS.md` (imported above).
+Skills run without being asked: see "Skills" in `AGENTS.md`.
 
 Branch notes for `claude/ngp10-byd-4b203ff` (see also `CLAUDE.md` on `master`).
 
