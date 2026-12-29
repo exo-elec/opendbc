@@ -12,6 +12,12 @@ Notes for Claude Code and other agents working on exo-elec/opendbc.
    (what was tried, what failed, the next idea) and move on.
 5. Context: at about 60% of the context window, write the handoff and continue in a fresh session.
 
+## Skills (2026-12-29)
+Use the repo's skills without being asked: `resume-work` at start, the `advisor` subagent before a
+non-trivial approach, `improve-loop` for a metric (host tests or replay only, never by loosening a
+limit), `merge-forward` to push, `safety-gate` for safety modes and limits, `handoff` before stopping.
+The skill files live on the branch openpilot `dev/NGP10` uses (`claude/ngp10-byd-4b203ff`).
+
 ## Git workflow (owner's rule)
 
 - Working branches stay local. Do not create new remote branches.
