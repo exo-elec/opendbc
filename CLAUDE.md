@@ -47,3 +47,8 @@ The skill files live on the branch openpilot `dev/NGP10` uses (`claude/ngp10-byd
 
 - NavPilot is the planner: it uses its own GPS hardware and sends commands to
   openpilot. openpilot drives the car and reports what it sees back.
+
+## Integration check (2026-12-30)
+openpilot `docs/integration/INTEGRATION_CHECK_2026-12-30.md` (every `dev/*`) section 2a reviewed the NGP10 BYD
+port at `b68a9485`: stock camera frames are forwarded untouched while disengaged, longitudinal stays stock, BSD is
+read from `0x418`; stock AEB/FCW are not decoded. No change needed here.
